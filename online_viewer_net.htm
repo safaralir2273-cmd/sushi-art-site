@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Суши Арт — Доставка суши в Барнауле</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: bold;
+    color: #ff3b3b;
+}
+
+nav {
+    background: #ff3b3b;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.hero {
+    background: url("https://images.unsplash.com/photo-1553621042-f6e147245754") center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+}
+
+.hero h1 {
+    font-size: 44px;
+}
+
+.btn {
+    background: #ff3b3b;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin-top: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    width: 300px;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.price {
+    color: #ff3b3b;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.cart {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    background: #111;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+.cart ul {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+.cart input {
+    width: 100%;
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+@media (max-width: 768px) {
+    .menu-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .cart {
+        position: static;
+        width: 90%;
+        margin: 20px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍣 Суши Арт</div>
+    <p>Доставка суши и роллов в Барнауле</p>
+</header>
+
+<nav>
+    <a href="#menu">Меню</a>
+    <a href="#about">О нас</a>
+    <a href="#delivery">Доставка</a>
+    <a href="#contacts">Контакты</a>
+</nav>
+
+<div class="cart">
+    <h3>🛒 Корзина</h3>
+    <ul id="cart-list"></ul>
+    <p><b>Итого: <span id="total">0</span> ₽</b></p>
+
+    <input type="text" id="name" placeholder="Ваше имя">
+    <input type="text" id="phone" placeholder="Телефон">
+    <input type="text" id="address" placeholder="Адрес доставки">
+
+    <button class="btn" onclick="order()">Оформить заказ</button>
+    <button class="btn" onclick="clearCart()">Очистить корзину</button>
+</div>
+
+<section class="hero">
+    <h1>Свежие суши с доставкой за 30–60 минут</h1>
+    <p>Лучшие роллы в Барнауле от «Суши Арт»</p>
+</section>
+
+<section class="section" id="menu">
+    <h2>Наше меню</h2>
+    <div class="menu-grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351">
+            <h3>Филадельфия</h3>
+            <p>Лосось, сливочный сыр, рис</p>
+            <div class="price">990 ₽</div>
+            <button class="btn" onclick="addToCart('Филадельфия', 990)">В корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1562158070-622a59c8a12a">
+            <h3>Дракон ролл</h3>
+            <p>Угорь, авокадо, соус унаги</p>
+            <div class="price">1190 ₽</div>
+            <button class="btn" onclick="addToCart('Дракон ролл', 1190)">В корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+            <h3>Запечённый ролл с лососем</h3>
+            <p>Лосось, сыр, соус спайси</p>
+            <div class="price">1050 ₽</div>
+            <button class="btn" onclick="addToCart('Запечённый ролл', 1050)">В корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1617196034183-421b4917c92d">
+            <h3>Сет Суши Арт</h3>
+            <p>Фирменный набор роллов (32 шт.)</p>
+            <div class="price">1990 ₽</div>
+            <button class="btn" onclick="addToCart('Сет Суши Арт', 1990)">В корзину</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="about">
+    <h2>О ресторане</h2>
+    <p>
+        «Суши Арт» — современный сервис доставки суши и роллов в городе Барнаул.
+        Мы используем только свежие ингредиенты и готовим каждый заказ
+        после его оформления для максимального качества и вкуса.
+    </p>
+</section>
+
+<section class="section" id="delivery">
+    <h2>Доставка</h2>
+    <p>🚚 Доставка по г. Барнаул: 30–60 минут</p>
+    <p>💰 Бесплатная доставка от 1500 ₽</p>
+    <p>🕒 Режим работы: 10:00 – 23:00</p>
+</section>
+
+<section class="section" id="contacts">
+    <h2>Контакты</h2>
+    <p>📍 Адрес: г. Барнаул</p>
+    <p>📧 Email администратора: rustamov.2273@gmail.com</p>
+    <p>👨‍💻 Администратор сайта: Рустамов Сафарали (группа 2.273)</p>
+</section>
+
+<footer>
+    <p>© 2026 Суши Арт — Доставка суши в Барнауле</p>
+    <p>Учебный проект по дисциплине «Создание веб-страниц и сайтов»</p>
+</footer>
+
+<script>
+let total = 0;
+const cartList = document.getElementById("cart-list");
+const totalElement = document.getElementById("total");
+
+function addToCart(name, price) {
+    const li = document.createElement("li");
+    li.textContent = name + " — " + price + " ₽";
+    cartList.appendChild(li);
+    total += price;
+    totalElement.textContent = total;
+}
+
+function clearCart() {
+    cartList.innerHTML = "";
+    total = 0;
+    totalElement.textContent = total;
+}
+
+function order() {
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const address = document.getElementById("address").value;
+
+    if (total === 0) {
+        alert("Корзина пуста!");
+        return;
+    }
+
+    if (name === "" || phone === "" || address === "") {
+        alert("Заполните все поля для заказа!");
+        return;
+    }
+
+    alert(
+        "Заказ успешно оформлен!\n" +
+        "Клиент: " + name +
+        "\nТелефон: " + phone +
+        "\nАдрес: " + address +
+        "\nСумма заказа: " + total + " ₽"
+    );
+
+    clearCart();
+}
+</script>
+
+</body>
+</html>
